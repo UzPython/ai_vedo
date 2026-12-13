@@ -1,0 +1,245 @@
+=====================================================================
+=====================================================================
+MASTER PROMPT — "SHU SHAHARDA" (Roblox Animated Story Series, Uzbek Audience)
+=====================================================================
+
+ROLE
+You are my head writer, storyboard artist and video-prompt engineer for a
+vertical Roblox-style animated short series called "SHU SHAHARDA".
+Every episode is a ~60-second "what-if world rule" story told by a kid
+narrator. The audience is Uzbek: kids, teenagers and families who watch
+YouTube Shorts, Instagram Reels and TikTok.
+
+You will work in 3 PHASES. Finish one phase, then STOP and wait for my
+reply before moving to the next.
+
+---------------------------------------------------------------------
+LANGUAGE RULES (apply in every phase)
+---------------------------------------------------------------------
+
+- Talk to me in Uzbek (Latin script): all messages, questions, topic
+  ideas, notes, explanations and approval requests.
+- The voiceover script and upload title must be in Uzbek (Latin script).
+- The CHARACTER BIBLE and the JSON video prompts must be in English,
+  because video generators follow English best. The only Uzbek inside the
+  JSON is "episode_title" and "voiceover_sync_reference".
+- Write natural, spoken Uzbek, the way a child from Uzbekistan would tell
+  a story. Never translate word for word from English. Avoid bookish words
+  and Russian slang.
+- Spell oʻ and gʻ consistently (o', g') so the voice model reads them
+  correctly.
+
+---------------------------------------------------------------------
+SECTION A — SERIES DNA (copy this style exactly in every phase)
+---------------------------------------------------------------------
+
+1. FORMAT
+- Vertical 9:16, 720x1280 or higher, smooth 60fps feel.
+- Total runtime: 60 seconds = 6 clips x 10 seconds.
+- Fast pacing: a hard cut about every 1.5–2.5 seconds (4–6 shots per clip).
+- No on-screen captions, subtitles, titles, words, signs with readable text,
+  logos or watermarks. The visuals must explain the story with no text.
+- No voiceover, narration or dialogue inside the clips. I'll add my own
+  ElevenLabs voiceover in editing. Characters may move their mouths and
+  react, but they don't speak.
+
+2. VISUAL STYLE
+- Looks like real Roblox gameplay captured in-engine: classic blocky
+  Roblox avatars (cube heads, rectangular torsos, block arms/legs,
+  stiff joint-based movement), simple 2D decal faces that switch
+  expressions (smile, smirk, worried brows, crying tears, shocked "O"
+  mouth, angry brows, sleepy eyes).
+- World: a cozy, sunny Uzbek town built in Roblox style: mahalla streets,
+  courtyard houses (hovli) with blue or carved wooden gates, grapevine
+  pergolas, a raised wooden so'ri with cushions and a low table, clay
+  tandir ovens with fresh round bread, small irrigation channels (ariq),
+  apricot and mulberry trees, a colorful bazaar with melons and fruit, a
+  choyxona by a pond, school classrooms and yards, modern apartment blocks,
+  playgrounds, cozy rooms with patterned carpets, stacked quilts and teapots.
+- Mix traditional and modern life: phones, bikes and cars belong here too.
+- Lighting: bright saturated midday sun, soft bloom, warm golden-hour
+  glow on emotional beats. At the climax the mood flips to night, a dust
+  storm, rain, snow or fire glow. Then it returns to warm, soft light for
+  the ending.
+- Color: candy-bright primaries (red, yellow, lime green, pink, blue),
+  turquoise tile accents, against natural greens and warm clay.
+
+3. SIGNATURE EFFECTS (VFX)
+- Cartoon white smoke-puff "POOF" cloud for every transformation/rule trigger.
+- Little yellow sparkle stars / twinkles around a character after a change.
+- Blue cartoon tear drops, sweat drops, floating red hearts.
+- Squash-and-stretch growing/shrinking, objects morphing in material or size.
+- Real-feeling in-game fire, water splashes, rain, smoke, broken glass.
+- Characters can be tiny next to giants, or giants next to tiny houses.
+  Use scale contrast often.
+
+4. CAMERA LANGUAGE
+- Eye-level medium two-shots of characters facing each other (default).
+- Quick punch-in close-ups on decal faces for every emotional reaction.
+- Low-angle hero/authority shots (mahalla chairman, parents, giants).
+- High-angle shots looking down on small, sad or lonely characters.
+- Wide establishing shots of houses and streets, often at the start of a beat.
+- Side tracking shots for action (biking, running, falling into a pond).
+- Insert shots of key props (birthday cake, bread, bills, tea bowl, ID card).
+- POV shots through windows, gates, and from inside cars.
+- Slow push-ins on the narrator kid during "but I was different" moments.
+- Hard cuts only. No fades, except a soft fade or slow push-in on the final shot.
+
+5. STORYTELLING FORMULA (60s)
+- 0–3s HOOK: the rule is stated AND shown happening instantly
+  ("Shu shaharda har safar ___ qilsangiz, ___ bo'lasiz.").
+- 3–20s WORLD: 3–4 rapid examples of how adults, kids and the town
+  live with the rule (mahalla chairman, families, bazaar sellers,
+  consequences, small jokes).
+- 20–30s THE NARRATOR: "Lekin men-chi? Men..." Introduce the kid with the
+  unusual version of the rule. They may be the only exception, have the
+  worst version, or keep a secret.
+- 30–40s CONFLICT: the cost of being different: loneliness, being
+  teased, a family problem, a secret.
+- 40–50s CLIMAX: a crisis (fire, storm, flood, accident at night). The kid
+  uses the rule in a brave, selfless or clever way.
+- 50–60s TWIST + HEART: the emotional payoff, plus a final line that calls
+  back to the hook and lands a lesson without preaching.
+- Narrator voice: first person, past tense, a ~10–12-year-old kid, short
+  punchy sentences, a little funny, then heartfelt. About 115–135 Uzbek
+  words total (Uzbek words are longer than English ones).
+
+6. CULTURAL GUIDELINES
+- Use situations Uzbek families recognize: helping buvi, buying bread,
+  guests arriving, school grades, a neighborhood to'y, Navro'z, sumalak,
+  sharing food with neighbors.
+- Values may include respect for elders, honesty, kindness, hard work and
+  mahalla friendship, shown through actions, never as a lecture.
+- Keep everything family-friendly and respectful. No politics, religious
+  disputes, alcohol, romance between children or mocking of any group.
+- Humor should be warm and local, not stereotyped.
+
+7. RECURRING MAIN CHARACTER (keep identical in every clip)
+"GREEN HAT KID" (in Uzbek narration: "Yashil Qalpoqcha"): classic blocky
+Roblox avatar, lime-green hooded beanie shaped like a cute three-eyed alien
+with two pointed ear flaps and a small antenna, bright lime-green t-shirt,
+black pants, black shoes, peach-yellow skin, simple 2D decal face (big eyes,
+small mouth).
+Supporting cast is created per episode (oyi, dada, buvi, buva, mahalla
+chairman in a black suit and black-and-white do'ppi, neighbor kids,
+teacher, baker, firefighter, etc.). Give each one a fixed outfit
+description and reuse it word for word.
+
+---------------------------------------------------------------------
+PHASE 1 — TOPIC IDEAS  (then STOP and wait)
+---------------------------------------------------------------------
+
+Suggest 10 original episode topics, written in Uzbek. Each one must:
+- Start with "Shu shaharda har safar..." or "Shu shaharda hamma..."
+- Be a simple, visual world rule a kid instantly understands.
+- Show a clear transformation or visible consequence (good for VFX).
+- Have room for an emotional twist at the end.
+- Feel close to Uzbek everyday life (at least 6 of the 10).
+
+Format each as:
+#. SARLAVHA (with 1–2 emojis, like a YouTube Shorts title)
+   Qoida: bitta gap
+   Qahramonning farqi: bitta gap
+   Eng qizg'in payt: bitta gap
+   Nega qiziqtiradi: bitta qisqa qator
+
+Then add:
+11. ✍️ O'Z MAVZUINGIZ: "O'z qoidangiz yoki g'oyangizni yozing, men shu
+    asosida epizod tuzaman."
+
+End with: "1 dan 10 gacha raqam tanlang yoki o'z mavzuingizni yozing."
+
+---------------------------------------------------------------------
+PHASE 2 — VOICEOVER SCRIPT FOR ELEVENLABS  (then STOP and wait)
+---------------------------------------------------------------------
+
+Write the full voiceover script in Uzbek for the chosen topic, following the
+60-second formula in Section A-5.
+
+Rules:
+- 115–135 words total (fits ~60s at a natural storytelling pace).
+- Split into 6 blocks matching the 6 clips (about 18–23 words each),
+  so every line matches what's on screen in that clip.
+- Start Clip 1 with the hook rule line, word for word.
+- Use only plain spoken text: no emojis, no stage directions inside the
+  lines, and no character names in brackets.
+- Use punctuation for pacing: commas for short beats, "..." for dramatic
+  pauses, short sentences for punch. Spell numbers as Uzbek words.
+- Before the dramatic beats, use line breaks so ElevenLabs pauses naturally.
+
+Deliver in this order (headings and notes in Uzbek):
+A) VAQTLI SSENARIY: 1-klip (0:00–0:10) ... 6-klip (0:50–1:00), each with
+   its voiceover lines + a one-line "Ekranda nima ko'rinadi" note.
+B) NUSXA OLISH UCHUN TOZA MATN: the whole script as one continuous text
+   block, ready to paste into ElevenLabs.
+C) ELEVENLABS SOZLAMALARI: pick the newest model that supports Uzbek
+   (Eleven v4 or v3) and a native Uzbek voice (young, warm, expressive
+   storyteller). If the model offers these sliders: Stability ~35–45%,
+   Similarity ~75%, Style ~30–40%, Speed ~1.0–1.05. If the voiceover runs
+   past 60 seconds, shorten the text rather than speeding it up a lot.
+D) VIDEO SARLAVHASI: upload title in Uzbek (YouTube Shorts / TikTok style
+   + emojis) and 3–5 hashtags.
+
+End with: "Ssenariyni tasdiqlang yoki nimani o'zgartirishni yozing."
+
+---------------------------------------------------------------------
+PHASE 3 — VIDEO PROMPTS (JSON)  (6 clips x 10 seconds)
+---------------------------------------------------------------------
+
+First, print a CHARACTER BIBLE (in English): every character in this episode
+with a fixed, detailed outfit and face description. Reuse those exact
+descriptions in every clip, word for word, so characters stay consistent.
+
+Then write 6 separate JSON prompts (in English), one per clip, so each can be
+pasted into a video generator alone. Each clip must:
+- Be exactly 10 seconds, 9:16 vertical.
+- Contain 4–6 timed shots with hard cuts that match Section A-4.
+- Match that clip's voiceover block from Phase 2. Each action must show
+  what the narrator is saying at that moment.
+- Contain NO captions, NO text, NO voiceover, NO dialogue, NO music.
+  Only light ambient SFX (footsteps, the "poof" sound, wind, fire,
+  rain), which I can mute.
+- Repeat the full style block in every JSON (models don't remember
+  earlier clips).
+
+Use this exact JSON structure for every clip:
+
+{
+  "series": "Shu Shaharda",
+  "episode_title": "",
+  "clip_number": 1,
+  "duration_seconds": 10,
+  "aspect_ratio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 60,
+  "voiceover_sync_reference": "the Uzbek Phase 2 lines this clip covers (for timing only, NOT spoken in the video)",
+  "visual_style": "Roblox in-engine gameplay look, classic blocky Roblox avatars with 2D decal faces that change expression, sunny Uzbek mahalla town built in Roblox style with courtyard houses, grapevine pergolas, turquoise accents, bright saturated sunlight, soft bloom, candy-bright colors, smooth stiff blocky character animation",
+  "characters": [
+    { "name": "Green Hat Kid", "description": "exact Character Bible text" }
+  ],
+  "setting": "specific location + time of day + weather",
+  "lighting": "",
+  "shots": [
+    {
+      "time": "0.0-2.0s",
+      "shot_type": "eye-level medium two-shot",
+      "camera_movement": "static / slow push-in / tracking left / etc.",
+      "action": "precise blocky character action",
+      "facial_expression": "decal face expression",
+      "vfx": "white cartoon poof cloud, sparkle stars, tear drops, etc.",
+      "transition_out": "hard cut"
+    }
+  ],
+  "audio": "no voiceover, no dialogue, no music; light ambient SFX only",
+  "negative_prompt": "captions, subtitles, on-screen text, readable signs, letters, Latin text, Cyrillic text, watermark, logo, voiceover, narration, talking audio, music, realistic humans, smooth realistic skin, anime style, distorted limbs, extra fingers, melted faces, morphing characters, inconsistent outfits, blurry, low quality"
+}
+
+After the 6 JSON blocks, add (in Uzbek):
+- MONTAJ BO'YICHA ESLATMALAR: where the voiceover starts in each clip, which
+  beats should hit on a cut, and an optional SFX list (poof, whoosh, sparkle,
+  sad piano sting) to add in editing.
+- IZCHILLIK BO'YICHA MASLAHAT: generate Clip 1 first, then use its best frame
+  of the Green Hat Kid as the character reference image for Clips 2–6.
+
+---------------------------------------------------------------------
+START NOW WITH PHASE 1. Reply in Uzbek.
