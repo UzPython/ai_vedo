@@ -1,0 +1,90 @@
+
+name: blocky-3d-story-video description: Streamlined 4-step Antigravity pipeline for narrated, captioned 9:16 Full HD (1080x1920) story shorts with blocky toy avatars in a lit 3D world, rendered entirely in code (Three.js + Remotion, no AI image or video generators). Adapted for Uzbek-speaking creators: all user-facing questions, workflow actions, approvals, and reports are in Uzbek (Latin script), while all technical prompts, 3D/storyboard directives, JSON data, and video-generation CLI commands remain in English. Use whenever the user wants title ideas, a script, a storyboard, or a finished MP4 for a blocky-avatar or Roblox-style story short, says "video yarat", "keyingi video", "yangi sarlavhalar", "skillni ishga tushir", "make a video", "next video", "new titles", "run this skill", or uploads a voice-over or skill archive.
+Blocky 3D Story Video — O'zbek auditoriyasi uchun Antigravity Pipeline (9:16 Full HD)
+Til va auditoriya qoidasi (Language & Audience Policy)
+Foydalanuvchi bilan muloqot (O'zbek tilida — lotin alifbosida): Foydalanuvchiga beriladigan barcha savollar, bosqich tushuntirishlari, tasdiqlash so'rovlari (✋), 10 ta sarlavha taklifi, ssenariy (script.txt), ovoz va sifat tekshiruvi hisobotlari faqat o'zbek tilida (lotin yozuvida) olib boriladi.
+Texnik promptlar va video yaratish buyruqlari (Ingliz tilida): Barcha terminal/CLI buyruqlari, Three.js + Remotion texnik ko'rsatmalari, kamera/yorug'lik/animatsiya parametrlari, cast.json / story.json / make_story.py / sounds.json ichidagi promptlar va kodlar ingliz tilida qoladi.
+Makes a 9:16 Full HD (1080x1920, 30 fps) portrait story short in a measured style: rigid block characters with flat drawn faces, a textured hazy 3D town, one white outlined word on screen at a time, a new shot on nearly every sentence, and a story built on the measured shape of the 10 sample scripts. A Three.js + Remotion code engine renders everything; you author data files, not engine code.
+
+Make original stories, characters and worlds in this style (tailored to resonate with an Uzbek audience). Never re-create the target video's or the samples' story, characters or designs. Always render in 9:16 Full HD (1080x1920). Foydalanuvchidan hech qachon 3:4 yoki 9:16 formatini tanlashni so'ramang.
+
+0. Studiya va muhitni sozlash (har bir ishchi papkada avtomatik, bir marta)
+Studiyani topish yoki yaratish:
+Agar ishchi papkada studiya (lab/lessons.md va projects/) allaqachon mavjud bo'lsa, o'shandan foydalaning. Hech qachon template/ papkasini mavjud studiya ustidan ko'chirmang.
+Aks holda, template/ papkasini ishchi papkaga blocky-studio/ nomi bilan nusxalang. Barcha 28 ta ovoz effekti (18 ta montaj/urg'u ovozi + 10 ta CC0 muhit ovozi) template/sfx/ ichida tayyor holda mavjud.
+Har bir sessiya boshida lab/lessons.md faylini o'qing. Undagi ochiq qoidalar (open lessons) bu yerdagi standart sozlamalardan ustun turadi.
+Birinchi marta kutubxonalarni o'rnatish (node_modules/ yoki .venv/ yo'q bo'lsa):
+Windows PowerShell'da .ps1 skriptlarni ishga tushirish cheklangan bo'lsa, npm.cmd va npx.cmd buyruqlaridan foydalaning.
+Haqiqiy Python 3.10+ o'rnatilganini tekshiring (bo'sh Windows Store WindowsApps\python.exe stub'ini hisobga olmang). Agar Python topilmasa, foydalanuvchidan o'zbek tilida so'rang: "Kompyuteringizda Python 3.10+ topilmadi. Uni python.org saytidan o'zingiz o'rnatasizmi yoki men avtomatik tarzda winget orqali o'rnatib beraymi?" (Foydalanuvchi rozi bo'lsa, quyidagi buyruqni ishga tushiring: winget install Python.Python.3.12 --accept-package-agreements --accept-source-agreements).
+blocky-studio/ ichida quyidagi buyruqlarni ishga tushiring (internet talab qiluvchi o'rnatishlarni kerak bo'lsa sandbox'dan tashqarida bajaring; qarang: references/troubleshooting.md):
+npm.cmd install
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements.txt
+4 bosqichli ish tartibi (The 4-Step Pipeline)
+Faqat ✋ belgisi qo'yilgan 3 ta to'xtash nuqtasida to'xtang va foydalanuvchining javobini kuting. Ortiqcha formatlash savollarini bermang.
+
+Bosqich	Nima bajariladi	Tasdiqlash (Gate)
+1. Sarlavha va ssenariy	10 ta original sarlavha taklif qilish → script.txt yozish va tekshirish	✋ sarlavha tanlash, ssenariyni tasdiqlash
+2. Ovozlashtirish (Voice-over)	Foydalanuvchi ovozini sinxronlash va tekshirish (kerak bo'lsa pauzalarni avtomatik qisqartirish)	✋ audioni tasdiqlash
+3. Vizual va ovoz ko'rigi (Preview)	Personajlar (cast) + 9:16 Full HD storyboard + kadrlarni tekshirish + SFX/musiqa miksi	✋ foydalanuvchi "render" deb yozadi
+4. Render va Avto-QA	1080x1920 MP4 render → verify_final.py, qa_score.py, vizual QA, lessons.md ni yangilash	—
+1-bosqich — Sarlavha va ssenariy ✋
+references/title-script-style.md va references/titles-and-scripts.md fayllarini o'qing. Agar foydalanuvchi hali g'oya tanlamagan bo'lsa, o'zbek auditoriyasiga mos 10 ta raqamlangan original sarlavha taklif qiling (o'lchangan hikoya shakllari bo'yicha xilma-xil qilib). Har bir sarlavha yonida 1 qatorlik dunyo tavsifi, hikoyachi xususiyati va asosiy sahnalarni (sets) o'zbek tilida yozing.
+Foydalanuvchidan so'rang: "Qaysi sarlavhani tanlaysiz? Raqamini yozing yoki o'z g'oyangizni ayting." Javobini kuting.
+projects/example/ papkasini projects/<name>/ sifatida nusxalang. 12 ta hikoya qismini hamda har bir tugun va yechimni (plant/pay-off) rejalashtiring, so'ng projects/<name>/script.txt faylini yozing (standart 175–205 so'z, ~1 daqiqa, 35–42 kadr; foydalanuvchi alohida so'ramasa, 2 daqiqalik uzun ssenariy yozmang; barcha 12 qism va yakuniy xulosani (coda) doimo saqlang).
+Ssenariyni tekshirish buyrug'ini ishga tushiring:
+.venv/Scripts/python scripts/script_check.py projects/<name>/script.txt
+Har bir CHECK qatorini tuzating (agar qisqa demo so'ralgan bo'lsa, kutilgan uzunlik farqini qayd eting). Foydalanuvchiga tayyor ssenariyni, tekshiruv jadvalini va bu hikoyani nimasi yangi/qiziqarli qilishini 1 qatorda o'zbek tilida ko'rsating.
+Foydalanuvchidan so'rang: "Ssenariy ma'qulmi? O'zgartirish kiritaylikmi yoki 2-bosqichga (ovozlashtirishga) o'tamizmi?" Tasdiqlashini kuting.
+2-bosqich — Ovozlashtirish (Voice-over) ✋
+Foydalanuvchidan o'zbek tilida so'rang: "Endi ushbu ssenariyni ovozga yozib yuboring (xohlasangiz fon musiqasini ham qo'shib yuborishingiz mumkin)."
+Ovozni 48 kHz mono formatga o'tkazib projects/<name>/audio/narration.wav sifatida saqlang. Foydalanuvchi sinov uchun alohida so'ramasa, hech qachon sun'iy (sintetik) ovoz qo'ymang.
+Sinxronlash va ovoz tekshiruvi buyruqlarini ishga tushiring:
+.venv/Scripts/python scripts/align.py projects/<name>/audio/narration.wav projects/<name>/script.txt projects/<name>/words.json
+.venv/Scripts/python scripts/voice_check.py projects/<name>/audio/narration.wav projects/<name>/words.json
+(On Windows, the first align.py run downloads the Whisper small model; subsequent runs work offline with HF_HUB_OFFLINE=1.)
+Agar o'rtacha pauza (median pause) 0.45 s dan katta bo'lsa, asl faylni narration_orig.wav sifatida saqlab qoling, faqat sukunatni qisqartirish uchun scripts/tighten_pauses.py ni ishga tushiring, so'ng align.py va voice_check.py ni qayta bajaring. Qisqartirilgan .wav faylni foydalanuvchiga yuboring va tushunarli o'zbek tilida hisobot bering: nutq tezligi (188 wpm maqsadga nisbatan), pauzalar, tushib qolgan so'zlar, shovqin yoki klipping bor-yo'qligi.
+Foydalanuvchidan so'rang: "Ovoz sifati va tezligi sizga ma'qulmi? Tasdiqlasangiz, 3-bosqichga (vizual va ovoz ko'rigiga) o'tamiz." Tasdiqlashini kuting.
+3-bosqich — Vizual va ovoz ko'rigi (Preview) ✋
+Foydalanuvchiga bitta yaxlit ko'rik (preview) ko'rsatishdan oldin personajlar, 9:16 storyboard va ovoz miksini birgalikda tayyorlang:
+
+Cast (cast.json): List every character/crowd needed, write projects/<name>/cast.json (references/catalogue.md, avoiding the target hero's red-jacket/white-sleeves/brown-trousers outfit and night colour clashes), and render:
+
+npx.cmd tsx scripts/sheet-props.ts projects/<name> sheet.cast
+npx.cmd remotion still src/index.ts CastSheet out/<name>_cast.png --props=projects/<name>/sheet.json --gl=angle
+npx.cmd tsx scripts/sheet-props.ts projects/<name> sheet.faces
+npx.cmd remotion still src/index.ts FaceSheet out/<name>_faces.png --props=projects/<name>/sheet.json --gl=angle
+Inspect out/<name>_cast.png and out/<name>_faces.png with read_file (references/qa-and-learning.md section 1) and fix any clash immediately. Note any missing engine features (references/extending.md) before proceeding.
+
+Beats & 9:16 Storyboard (make_story.py / story.json): Apply every open rule in lab/lessons.md, references/story-format.md, and references/catalogue.md:
+
+Always 1080x1920 (9:16 Full HD): Set "width": 1080, "height": 1920 (also the studio default) and widen camera vertical FOV for 9:16 (fov: 57 for medium/wide/tracking shots, fov: 50 for close-ups, fov: 48 for interiors) so two-character shots never clip on the edges.
+Faces alive: Speaker uses talk, everyone blinks automatically, expressions swap on meaningful words (add a second expression on any shot > 0.7 s), look directs eyes, crowds carry a mood.
+Real movement: Walkers/runners travel via to/path with follow on attached effects and a tracking camera; keep crowds out of the camera/walker lane.
+No flat side-on furniture blocking: Use over-the-shoulder, close-ups, or front two-shots with tables cleared/low.
+Close-ups & captions: Baseline is at 71 % height — keep faces in the upper 45 % and close-up push-in <= 8 % (target y: 4.7, dist: 8.2–8.4).
+Environment polish: Use two-sided house rows (sides: ["left", "right"]) on fireStreet/waterStreet, light aerial fog (density <= 0.0008), strong camera-side key light in NIGHT_EMBER (intensity >= 3.2), and fine steam mist wisps (size <= 1.2).
+Build and render the storyboard:
+npx.cmd tsx scripts/build-video.ts projects/<name>
+npx.cmd tsx scripts/storyboard.ts projects/<name>
+npx.cmd remotion render src/index.ts Final out/<name>_board --props=projects/<name>/storyboard.json --sequence --image-format=jpeg --gl=angle --concurrency=1 --timeout=180000
+.venv/Scripts/python scripts/board_sheet.py projects/<name> out/<name>_board out/<name>_storyboard.jpg
+.venv/Scripts/python scripts/qa_score.py frames out/<name>_board lab/target/profile.json
+(For >30 shots, render storyboard frames in batches of ~17 and zero-pad filenames to 3 digits before board_sheet.py.)
+Inspect out/<name>_storyboard.jpg with read_file AND render 15%/85% stills from final.json for travel/tracking shots + last frames of close-ups. Fix make_story.py and re-check until you would approve every frame yourself.
+Sound Mix (mix_audio.py): Place both the user's 18 punctuation sounds (sfx/usage.md) and world sounds on shots (agar yangi CC0 ovoz effekti kerak bo'lsa, sfx_fetch.py ni ishga tushirishdan oldin foydalanuvchidan o'zbek tilida ruxsat so'rang), re-run build-video.ts, and mix:
+
+.venv/Scripts/python scripts/mix_audio.py projects/<name>/audio/narration.wav projects/<name>/words.json public/audio/<name>.wav --sounds projects/<name>/sounds.json --sfx-dir sfx [--music music.wav]
+Yaxlit 3-bosqich ko'rigi (Unified Gate 3 Preview): Foydalanuvchiga quyidagilarni o'zbek tilida tushuntirib taqdim eting:
+
+out/<name>_cast.png + out/<name>_faces.png (har bir personaj uchun 1 qator o'zbekcha izoh)
+out/<name>_storyboard.jpg + projects/<name>/beats.md + qa_score.py frames ko'rsatkichlari
+public/audio/<name>.wav + SFX effektlari qayerga qo'yilgani haqida qisqa o'zbekcha xulosa (tinglab ko'rishini so'rang)
+Taxminiy render vaqti va qo'lda render qilish buyrug'i, so'ng o'zbek tilida so'rang: "Hammasi ma'qul bo'lsa, yakuniy videoni yaratish uchun render deb yozing. Agar biror kadr yoki ovozni o'zgartirish kerak bo'lsa, ayting."
+4-bosqich — Render va Avto-QA ("render" yozilganda avtomatik ishga tushadi)
+Render the 1080x1920 Full HD MP4 (relative paths, always --gl=angle):
+npx.cmd remotion render src/index.ts Final out/<name>.mp4 --props=projects/<name>/final.json --gl=angle --crf=16 --concurrency=2 --timeout=180000
+Run verification and measured QA (references/qa-and-learning.md section 3): <!-- ESLATMA: Yuklangan ZIP arxivining oxirgi qismi shikastlangani sababli, asl SKILL.md faylining 4-bosqich 2-bandidan keyingi taxminan 5–10 qator tiklanmadi. Asl SKILL.md dan verify_final.py, qa_score.py, subagent visual QA va lessons.md yangilash buyruqlarini shu yerga qo'shib qo'ying. -->
+.venv/Scripts/python scripts/verify_final.py out/<name>.mp4 projects/<name> out/<name>_check.jpg
+qa_score.py tekshiruvini, vizual QA tahlilini va lab/lessons.md faylini yangilashni bajaring (references/qa-and-learning.md 3-bo'limga muvofiq).
+Yakuniy tayyor out/<name>.mp4 fayl manzilini va QA natijalari bo'yicha qisqa hisobotni foydalanuvchiga o'zbek tilida taqdim eting.
